@@ -1,0 +1,34 @@
+<section class="projects-page">
+  <div class="container">
+    <h1>Projects</h1>
+
+    <div *ngIf="(projectService.loading$ | async)" class="loading">
+      <p>Loading projects...</p>
+    </div>
+
+    <div *ngIf="(projectService.error$ | async) as svcError" class="error">
+      <p>{{ svcError }}</p>
+    </div>
+
+    <ng-container *ngIf="(projectService.data$ | async) as projects; else empty">
+      <div *ngIf="projects.length > 0" class="projects-grid">
+        <div class="project-card card" *ngFor="let p of projects; trackBy: trackByProjectId">
+          <h4>{{ p.title }}</h4>
+          <p class="muted">{{ p.description }}</p>
+          <div *ngIf="p.githubLink" class="meta">
+            <a href="{{ p.githubLink }}" target="_blank">GitHub</a>
+          </div>
+          <div *ngIf="p.liveLink" class="meta">
+            <a href="{{ p.liveLink }}" target="_blank">Live Demo</a>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-template #empty>
+      <div class="empty">
+        <p>No projects yet.</p>
+      </div>
+    </ng-template>
+  </div>
+</section>

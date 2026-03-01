@@ -1,0 +1,115 @@
+<main class="dashboard-section">
+  <section id="dashboard-skills">
+    <div class="section-header">
+      <h2>Skills</h2>
+      <span *ngIf="isEditMode" class="edit-badge">Editing: {{ skillForm.get('name')?.value }}</span>
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-error">{{ errorMessage }}</div>
+    <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+
+    <form [formGroup]="skillForm" (ngSubmit)="onSubmit()" class="form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Skill Name *</label>
+          <input
+            type="text"
+            formControlName="name"
+            placeholder="e.g., Angular, TypeScript, Node.js"
+            [disabled]="isSubmitting" />
+          <span *ngIf="skillForm.get('name')?.errors?.['required']" class="error-text">
+            Skill name is required
+          </span>
+          <span *ngIf="skillForm.get('name')?.errors?.['minlength']" class="error-text">
+            Skill name must be at least 2 characters
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label>Level (0-100) *</label>
+          <div class="level-input-group">
+            <input
+              type="range"
+              formControlName="level"
+              min="0"
+              max="100"
+              [disabled]="isSubmitting"
+              class="level-slider" />
+            <input
+              type="number"
+              formControlName="level"
+              min="0"
+              max="100"
+              [disabled]="isSubmitting"
+              class="level-number" />
+            <span class="level-display">{{ skillForm.get('level')?.value }}%</span>
+          </div>
+          <span *ngIf="skillForm.get('level')?.errors?.['min'] || skillForm.get('level')?.errors?.['max']" class="error-text">
+            Level must be between 0 and 100
+          </span>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="isSubmitting || skillForm.invalid">
+          <span *ngIf="isSubmitting" class="spinner"></span>
+          {{ isSubmitting ? (isEditMode ? 'Updating...' : 'Adding...') : (isEditMode ? 'Update Skill' : 'Add Skill') }}
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="resetFormClick()" [disabled]="isSubmitting">
+          Reset
+        </button>
+      </div>
+    </form>
+
+    <div class="skills-wrapper">
+      <div *ngIf="(skillService.loading$ | async)" class="loading">
+        <p>Loading skills...</p>
+      </div>
+
+      <ng-container *ngIf="(skillService.data$ | async) as skills; else empty">
+        <div *ngIf="skills.length > 0" class="skills-grid">
+          <div *ngFor="let skill of skills; trackBy: trackBySkillId" class="skill-card" [class.editing]="editingId === skill._id">
+            <div class="skill-header">
+              <h3>{{ skill.name }}</h3>
+              <span class="skill-level">{{ skill.level }}%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" [style.width.%]="skill.level"></div>
+            </div>
+            <div class="skill-actions">
+              <button
+                type="button"
+                class="btn btn-sm btn-info"
+                (click)="onEdit(skill)"
+                [class.active]="editingId === skill._id">
+                Edit
+              </button>
+              <button
+                type="button"
+                class="btn btn-sm btn-danger"
+                (click)="onDeleteClick(skill)">
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-template #empty>
+        <div *ngIf="!(skillService.loading$ | async)" class="empty">
+          <p>No skills yet. Add your first skill above!</p>
+        </div>
+      </ng-template>
+    </div>
+  </section>
+</main>
+
+<app-confirmation-modal
+  [isOpen]="showDeleteConfirm"
+  title="Delete Skill"
+  [message]="deleteConfirmData ? 'Are you sure you want to delete \'' + deleteConfirmData.name + '\'?' : 'Are you sure?'"
+  confirmBtnText="Delete"
+  cancelBtnText="Cancel"
+  (confirm)="onConfirmDelete()"
+  (cancel)="onCancelDelete()">
+</app-confirmation-modal>

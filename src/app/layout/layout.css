@@ -1,0 +1,6 @@
+/* Shared layout spacing so routed pages account for sidebar */
+.content{margin-left:240px;padding:40px}
+
+@media (max-width:900px){
+	.content{margin:0;padding:20px}
+}

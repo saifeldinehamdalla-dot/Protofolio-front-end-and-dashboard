@@ -1,0 +1,11 @@
+/* You can add global styles to this file, and also import other style files */
+
+:root{ --sidebar-width: 220px }
+
+/* Ensure page content is not hidden under the fixed sidebar */
+.content{ margin-left: var(--sidebar-width); padding: 40px; }
+
+@media (max-width:900px){
+	.content{ margin-left: 0; padding: 20px; }
+}
+

@@ -1,0 +1,53 @@
+<main class="dashboard-section">
+  <section id="dashboard-contact">
+    <h2>Contact Messages</h2>
+
+    <div *ngIf="error" class="error">{{ error }}</div>
+
+    <div *ngIf="(contactService.loading$ | async)" class="loading">
+      <div class="spinner"></div>
+      <p>Loading contacts...</p>
+    </div>
+
+    <ng-container *ngIf="(contactService.data$ | async) as contacts; else empty">
+      <div class="contact-messages">
+        <div *ngFor="let contact of contacts; trackBy: trackByContactId" class="contact-item card">
+          <div class="contact-header">
+            <h4>{{ contact.name }}</h4>
+            <span class="contact-date">{{ contact.createdAt | date: 'short' }}</span>
+          </div>
+
+          <div class="contact-details">
+            <p><strong>Email:</strong> <a [href]="'mailto:' + contact.email">{{ contact.email }}</a></p>
+            <p *ngIf="contact.phone"><strong>Phone:</strong> <a [href]="'tel:' + contact.phone">{{ contact.phone }}</a></p>
+          </div>
+
+          <div class="contact-message">
+            <p><strong>Message:</strong></p>
+            <p>{{ contact.message }}</p>
+          </div>
+
+          <div class="contact-actions">
+            <button class="btn btn-danger btn-sm" (click)="onDeleteClick(contact)">Delete</button>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-template #empty>
+      <div class="empty">
+        <p>No contact messages yet.</p>
+      </div>
+    </ng-template>
+  </section>
+
+  <!-- Confirmation Modal -->
+  <app-confirmation-modal
+    [isOpen]="showDeleteConfirm"
+    title="Delete Contact Message"
+    [message]="'Are you sure you want to delete the message from ' + (deleteConfirmData?.name || '')"
+    [isLoading]="false"
+    (confirm)="onConfirmDelete()"
+    (cancel)="onCancelDelete()">
+  </app-confirmation-modal>
+</main>

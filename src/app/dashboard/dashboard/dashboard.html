@@ -1,0 +1,18 @@
+<div class="dashboard-wrapper">
+  <aside class="dashboard-nav">
+    <h2>Dashboard</h2>
+    <nav>
+      <a routerLink="/home" class="back-to-portfolio">← Back to Portfolio</a>
+      <hr class="nav-divider">
+      <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Overview</a>
+      <!-- <a routerLink="/dashboard/cv-link" routerLinkActive="active">CV Link</a> -->
+      <a routerLink="/dashboard/edit-projects" routerLinkActive="active">Projects</a>
+      <a routerLink="/dashboard/edit-skills" routerLinkActive="active">Skills</a>
+      <a routerLink="/dashboard/edit-about" routerLinkActive="active">About</a>
+      <a routerLink="/dashboard/edit-contact" routerLinkActive="active">Contact</a>
+    </nav>
+  </aside>
+  <div class="dashboard-content">
+    <router-outlet></router-outlet>
+  </div>
+</div>

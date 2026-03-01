@@ -1,0 +1,31 @@
+<section class="skills-page">
+	<div class="container">
+		<h1>Skills</h1>
+
+		<p class="lead">Core technologies and tools I use to build full-stack web applications.</p>
+
+		<div *ngIf="(skillService.loading$ | async)" class="loading">
+			<p>Loading skills...</p>
+		</div>
+
+		<div *ngIf="(skillService.error$ | async) as svcError" class="error">
+			<p>{{ svcError }}</p>
+		</div>
+
+		<ng-container *ngIf="(skillService.data$ | async) as skills; else empty">
+			<div *ngIf="skills.length > 0" class="skills-list">
+				<div class="skill card" *ngFor="let skill of skills; trackBy: trackBySkillId">
+					<h4>{{ skill.name }}</h4>
+					<div class="skill-bar"><span [style.--w.%]="skill.level"></span></div>
+					<p class="muted">{{ skill.level }}%</p>
+				</div>
+			</div>
+		</ng-container>
+
+		<ng-template #empty>
+			<div class="empty">
+				<p>No skills yet.</p>
+			</div>
+		</ng-template>
+	</div>
+</section>

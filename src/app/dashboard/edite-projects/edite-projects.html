@@ -1,0 +1,149 @@
+<main class="dashboard-section">
+  <section id="dashboard-projects">
+    <div class="section-header">
+      <h2>Projects</h2>
+      <span *ngIf="isEditMode" class="edit-badge">Editing: {{ projectForm.get('title')?.value }}</span>
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-error">{{ errorMessage }}</div>
+    <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+
+    <form [formGroup]="projectForm" (ngSubmit)="onSubmit()" class="form">
+      <div class="form-group">
+        <label>Title *</label>
+        <input
+          type="text"
+          formControlName="title"
+          placeholder="Project title"
+          [disabled]="isSubmitting" />
+        <span *ngIf="projectForm.get('title')?.errors?.['required']" class="error-text">
+          Title is required
+        </span>
+        <span *ngIf="projectForm.get('title')?.errors?.['minlength']" class="error-text">
+          Title must be at least 3 characters
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label>Description *</label>
+        <textarea
+          formControlName="description"
+          placeholder="Project description"
+          rows="4"
+          [disabled]="isSubmitting"></textarea>
+        <span *ngIf="projectForm.get('description')?.errors?.['required']" class="error-text">
+          Description is required
+        </span>
+        <span *ngIf="projectForm.get('description')?.errors?.['minlength']" class="error-text">
+          Description must be at least 10 characters
+        </span>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Image URL</label>
+          <input
+            type="text"
+            formControlName="image"
+            placeholder="https://example.com/image.jpg"
+            [disabled]="isSubmitting" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>GitHub Link</label>
+          <input
+            type="url"
+            formControlName="githubLink"
+            placeholder="https://github.com/user/repo"
+            [disabled]="isSubmitting" />
+          <span *ngIf="projectForm.get('githubLink')?.errors?.['pattern']" class="error-text">
+            Enter a valid URL or leave empty
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label>Live Link</label>
+          <input
+            type="url"
+            formControlName="liveLink"
+            placeholder="https://project-demo.com"
+            [disabled]="isSubmitting" />
+          <span *ngIf="projectForm.get('liveLink')?.errors?.['pattern']" class="error-text">
+            Enter a valid URL or leave empty
+          </span>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="isSubmitting || projectForm.invalid">
+          <span *ngIf="isSubmitting" class="spinner"></span>
+          {{ isSubmitting ? (isEditMode ? 'Updating...' : 'Adding...') : (isEditMode ? 'Update Project' : 'Add Project') }}
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="resetFormClick()" [disabled]="isSubmitting">
+          Reset
+        </button>
+      </div>
+    </form>
+
+    <div class="projects-wrapper">
+      <div *ngIf="(projectService.loading$ | async)" class="loading">
+        <p>Loading projects...</p>
+      </div>
+
+      <ng-container *ngIf="(projectService.data$ | async) as projects; else empty">
+        <div *ngIf="projects.length > 0" class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let project of projects; trackBy: trackByProjectId" [class.editing]="editingId === project._id">
+                <td>{{ project.title }}</td>
+                <td class="description-col">{{ project.description | slice: 0: 50 }}{{ project.description.length > 50 ? '...' : '' }}</td>
+                <td>
+                  <div class="actions">
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-info"
+                      (click)="onEdit(project)"
+                      [class.active]="editingId === project._id">
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-danger"
+                      (click)="onDeleteClick(project)">
+                      Delete
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </ng-container>
+
+      <ng-template #empty>
+        <div *ngIf="!(projectService.loading$ | async)" class="empty">
+          <p>No projects yet. Add your first project above!</p>
+        </div>
+      </ng-template>
+    </div>
+  </section>
+</main>
+
+<app-confirmation-modal
+  [isOpen]="showDeleteConfirm"
+  title="Delete Project"
+  [message]="deleteConfirmData ? 'Are you sure you want to delete \'' + deleteConfirmData.title + '\'?' : 'Are you sure?'"
+  confirmBtnText="Delete"
+  cancelBtnText="Cancel"
+  (confirm)="onConfirmDelete()"
+  (cancel)="onCancelDelete()">
+</app-confirmation-modal>

@@ -1,0 +1,82 @@
+<main class="dashboard-section overview">
+  <h2>Dashboard Overview</h2>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon"></div>
+      <h3>Projects</h3>
+      <!-- <p class="stat-number">3</p> -->
+      <p class="stat-desc">Active projects</p>
+      <a routerLink="/dashboard/edit-projects" class="stat-link">Manage →</a>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon"></div>
+      <h3>Skills</h3>
+      <!-- <p class="stat-number">6</p> -->
+      <p class="stat-desc">Technical skills</p>
+      <a routerLink="/dashboard/edit-skills" class="stat-link">Manage →</a>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon"></div>
+      <h3>About</h3>
+      <!-- <p class="stat-number">2</p> -->
+      <p class="stat-desc">About sections</p>
+      <a routerLink="/dashboard/edit-about" class="stat-link">Manage →</a>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon"></div>
+      <h3>Contact</h3>
+      <!-- <p class="stat-number">1</p> -->
+      <p class="stat-desc">Contact info</p>
+      <a routerLink="/dashboard/edit-contact" class="stat-link">Manage →</a>
+    </div>
+  </div>
+
+  <div class="overview-sections">
+    <div class="overview-box">
+      <!-- <h3> CV Management</h3> -->
+      <!-- <p>Upload your CV URL and manage your full CV content. Keep it updated with your latest experience and achievements.</p> -->
+      <!-- <a routerLink="/dashboard/cv-link" class="btn-overview">Go to CV Link →</a> -->
+    </div>
+
+    <div class="overview-box">
+      <h3> Portfolio Content</h3>
+      <p>Edit your portfolio information including projects, skills, about section, and contact details. These will be displayed on your public portfolio.</p>
+      <a routerLink="/dashboard/edit-projects" class="btn-overview">View All →</a>
+    </div>
+
+    <div class="overview-box">
+      <h3> Preview Portfolio</h3>
+      <p>Visit your public portfolio to see how your information is displayed to visitors.</p>
+      <a routerLink="/home" class="btn-overview">View Portfolio →</a>
+    </div>
+  </div>
+
+  <div class="quick-stats">
+    <h3>Quick Stats</h3>
+    <table class="stats-table">
+      <tbody>
+        <tr>
+          <td><strong>Last Updated:</strong></td>
+          <td>{{ lastUpdated }}</td>
+        </tr>
+        <tr>
+          <td><strong>Portfolio Status:</strong></td>
+          <td><span class="status-active">● Active</span></td>
+        </tr>
+        <!-- <tr>
+          <td><strong>Profile Completeness:</strong></td>
+          <td>
+            <div class="progress-bar">
+              <div class="progress-fill" [style.width]="completeness + '%'"></div>
+            </div>
+            {{ completeness }}%
+          </td>
+        </tr> -->
+      </tbody>
+    </table>
+  </div>
+</main>

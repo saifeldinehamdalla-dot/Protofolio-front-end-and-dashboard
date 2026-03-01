@@ -1,0 +1,20 @@
+/* Footer Styles */
+footer {
+  background-color: #1f2937;
+  color: white;
+  text-align: center;
+  padding: 20px 10px;
+  margin-top: 50px;
+  font-family: Arial, sans-serif;
+}
+
+footer a {
+  color: #facc15;
+  text-decoration: none;
+  margin: 0 5px;
+  transition: color 0.3s;
+}
+
+footer a:hover {
+  color: white;
+}

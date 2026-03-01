@@ -1,0 +1,52 @@
+<main class="dashboard-section">
+  <section id="cv-link-section">
+    <!-- <h2>CV Link & Management</h2> -->
+
+    <!-- CV URL Form -->
+    <div class="card">
+      <!-- <h3>CV Upload URL</h3> -->
+      <form (ngSubmit)="saveCvUrl()" class="form">
+        <!-- <label for="cvUrl">CV URL</label> -->
+        <input
+          id="cvUrl"
+          type="url"
+          [(ngModel)]="cvUrl"
+          name="cvUrl"
+          placeholder="https://example.com/my-cv.pdf"
+          required
+        />
+        <!-- <button type="submit" class="btn-submit">Save CV Link</button> -->
+      </form>
+      <div *ngIf="cvUrl" class="cv-url-display">
+        <!-- <p><strong>Current CV URL:</strong></p> -->
+        <!-- <a [href]="cvUrl" target="_blank" rel="noreferrer" class="cv-link">{{ cvUrl }}</a> -->
+        <!-- <button (click)="downloadCv()" class="btn-download">Download CV</button> -->
+      </div>
+    </div>
+
+    <!-- CV Content Editor -->
+    <div class="card cv-content">
+      <!-- <h3>CV Content</h3> -->
+      <form (ngSubmit)="saveCvContent()" class="form">
+        <!-- <label for="cvContent">Full CV Content</label> -->
+        <textarea
+          id="cvContent"
+          [(ngModel)]="cvContent"
+          name="cvContent"
+          placeholder="Add your full CV content here..."
+          rows="12"
+          required
+        ></textarea>
+        <!-- <button type="submit" class="btn-submit">Save CV Content</button> -->
+      </form>
+
+      <!-- CV Preview -->
+      <div class="cv-preview" *ngIf="cvContent">
+        <!-- <h3>Preview</h3> -->
+        <div class="preview-content">
+          {{ cvContent }}
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

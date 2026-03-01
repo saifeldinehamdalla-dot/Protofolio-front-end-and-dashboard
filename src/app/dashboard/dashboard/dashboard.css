@@ -1,0 +1,96 @@
+@import "../dashboard-common.css";
+
+.dashboard-wrapper {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 0;
+  min-height: 100vh;
+}
+
+.dashboard-nav {
+  background: #0f172a;
+  color: white;
+  padding: 24px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.dashboard-nav h2 {
+  margin: 0 0 24px;
+  font-size: 1.4rem;
+  color: white;
+}
+
+.dashboard-nav nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dashboard-nav a {
+  display: block;
+  padding: 12px 16px;
+  color: #cbd5e1;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.dashboard-nav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.dashboard-nav a.active {
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+}
+
+.dashboard-nav a.back-to-portfolio {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.dashboard-nav a.back-to-portfolio:hover {
+  background: rgba(16, 185, 129, 0.25);
+  color: #10b981;
+}
+
+.nav-divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 8px 0;
+}
+
+.dashboard-content {
+  overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+  .dashboard-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-nav {
+    position: static;
+    height: auto;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .dashboard-nav nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .dashboard-nav a {
+    padding: 8px;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+}

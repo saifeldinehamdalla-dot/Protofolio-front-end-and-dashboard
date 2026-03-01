@@ -1,0 +1,108 @@
+<div class="about-container">
+  <!-- Form Section -->
+  <div class="form-wrapper">
+    <form [formGroup]="aboutForm" (ngSubmit)="onSubmit()" class="about-form">
+      <h2>{{ isEditMode ? 'Edit About' : 'Add About Section' }}</h2>
+
+      <!-- Status Messages -->
+      <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+      <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+      <!-- Edit Mode Badge -->
+      <div *ngIf="isEditMode" class="edit-mode-badge">
+        <span class="badge">✓ Editing</span>
+      </div>
+
+      <!-- Title Field -->
+      <div class="form-group">
+        <label for="title">Title</label>
+        <input
+          type="text"
+          id="title"
+          formControlName="title"
+          placeholder="Enter section title"
+          class="form-control"
+        />
+        <div *ngIf="aboutForm.get('title')?.invalid && aboutForm.get('title')?.touched" class="error-msg">
+          Title must be at least 3 characters
+        </div>
+      </div>
+
+      <!-- Content Field -->
+      <div class="form-group">
+        <label for="content">Content</label>
+        <textarea
+          id="content"
+          formControlName="content"
+          placeholder="Enter section content"
+          rows="6"
+          class="form-control"
+        ></textarea>
+        <div *ngIf="aboutForm.get('content')?.invalid && aboutForm.get('content')?.touched" class="error-msg">
+          Content must be at least 10 characters
+        </div>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button
+          type="submit"
+          [disabled]="isSubmitting || aboutForm.invalid"
+          class="btn btn-primary"
+        >
+          <span *ngIf="!isSubmitting">{{ isEditMode ? 'Update' : 'Add' }}</span>
+          <span *ngIf="isSubmitting" class="spinner-small"></span>
+        </button>
+
+        <button
+          type="button"
+          (click)="resetFormClick()"
+          [disabled]="isSubmitting"
+          class="btn btn-secondary"
+        >
+          Reset
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- About List Section -->
+  <div class="list-wrapper">
+    <h2>About Sections</h2>
+
+    <!-- Loading State -->
+    <div *ngIf="aboutService.loading$ | async" class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading...</p>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!(aboutService.loading$ | async) && !(aboutService.data$ | async)?.length" class="empty-state">
+      <p>No about sections yet. Add one to get started!</p>
+    </div>
+
+    <!-- About List -->
+    <div *ngIf="aboutService.data$ | async as abouts" class="about-cards">
+      <div *ngFor="let about of abouts; trackBy: trackByAboutId" class="about-card">
+        <div class="card-content">
+          <h3>{{ about.title }}</h3>
+          <p>{{ about.content }}</p>
+        </div>
+        <div class="card-actions">
+          <button (click)="onEdit(about)" class="btn btn-info btn-sm">Edit</button>
+          <button (click)="onDeleteClick(about)" class="btn btn-danger btn-sm">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <app-confirmation-modal
+    [isOpen]="showDeleteConfirm"
+    title="Delete About Section"
+    [message]="'Are you sure you want to delete the about section: ' + (deleteConfirmData?.title || '')"
+    [isLoading]="false"
+    (confirm)="onConfirmDelete()"
+    (cancel)="onCancelDelete()">
+  </app-confirmation-modal>
+</div>

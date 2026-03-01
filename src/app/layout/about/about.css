@@ -1,0 +1,15 @@
+
+.about-section{padding:32px}
+.about-section .container{max-width:1100px;margin:0 auto}
+.about-grid{display:grid;grid-template-columns:1fr 360px;gap:20px}
+.card{background:white;padding:18px;border-radius:8px;box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+.about-bio h3{margin-top:0}
+.about-bio p{color:#374151}
+.about-bio .meta{list-style:none;padding:0;margin:12px 0 0}
+.about-bio .meta li{margin:6px 0;color:#6b7280}
+.about-skills ul{list-style:disc;padding-left:18px;margin:8px 0}
+
+@media (max-width:900px){
+	.about-grid{grid-template-columns:1fr}
+}
+

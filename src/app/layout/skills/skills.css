@@ -1,0 +1,14 @@
+.skills-page{padding:28px}
+.skills-page .container{max-width:1000px;margin:0 auto}
+.lead{color:var(--muted);margin-bottom:16px}
+.skills-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.skill.card{padding:16px}
+.skill h4{margin:0 0 8px}
+.skill-bar{background:#eef2ff;border-radius:999px;height:12px;overflow:hidden}
+.skill-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#7c3aed);width:var(--w,60%);border-radius:999px}
+.muted{color:#6b7280;font-size:0.95rem;margin-top:8px}
+
+@media (max-width:900px){
+	.skills-page{padding:18px}
+}
+

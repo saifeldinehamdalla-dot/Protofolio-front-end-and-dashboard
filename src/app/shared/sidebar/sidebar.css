@@ -1,0 +1,24 @@
+:root{
+  --accent:#2563eb;
+  --muted:#6b7280;
+}
+
+.sidebar{
+  position:fixed;
+  left:0;top:0;bottom:0;
+  width:220px;
+  background:#0f172a;
+  color:#fff;
+  padding:24px 16px;
+  z-index:1000;
+}
+.sidebar .logo{font-size:1.6rem;font-weight:700;margin-bottom:18px}
+.sidebar ul{list-style:none;padding:0;margin:0}
+.sidebar li{margin:10px 0}
+.sidebar a{color:#cbd5e1;text-decoration:none}
+.sidebar a:hover{color:var(--accent)}
+.sidebar a.active{color:var(--accent);font-weight:600}
+
+@media (max-width:900px){
+  .sidebar{position:relative;width:100%;height:auto}
+}
